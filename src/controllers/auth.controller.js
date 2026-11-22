@@ -49,11 +49,16 @@ const publicUserFields = (user) => ({
   tutorStatus: user.tutorStatus || 'pending',
   bio: user.bio || '',
   expertise: user.expertise || [],
+  socials: user.socials || {},
+  education: user.education || {},
+  consent: user.consent || { accepted: true, policyVersion: 'DPDP-2023-v1.0' },
+  nominee: user.nominee || {},
+  createdAt: user.createdAt,
 });
 
 export const register = async (req, res, next) => {
   try {
-    const { name, email, password, mobile } = req.body;
+    const { name, email, password, mobile, consentToTerms, marketingConsent } = req.body;
 
     // Validate input
     if (!name || !email || !password) {
@@ -99,6 +104,12 @@ export const register = async (req, res, next) => {
       password,
       mobile: mobileToSave,
       tokenHash: verifyTokenHash,
+      consent: {
+        accepted: consentToTerms !== false,
+        acceptedAt: new Date(),
+        policyVersion: 'DPDP-2023-v1.0',
+        marketingConsent: Boolean(marketingConsent),
+      },
       expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
     });
     const user = { email: pending.email, name: pending.name };
@@ -279,6 +290,12 @@ export const googleLogin = async (req, res, next) => {
         profileImage: picture,
         authProvider: 'google',
         emailVerified: true,
+        consent: pendingUser.consent || {
+          accepted: true,
+          acceptedAt: new Date(),
+          policyVersion: 'DPDP-2023-v1.0',
+          marketingConsent: false,
+        },
       });
       isNewUser = true;
     }
@@ -464,6 +481,12 @@ export const verifyEmail = async (req, res, next) => {
         mobileVerified: false,
         authProvider: 'email',
         emailVerified: true,
+        consent: pendingUser.consent || {
+          accepted: true,
+          acceptedAt: new Date(),
+          policyVersion: 'DPDP-2023-v1.0',
+          marketingConsent: false,
+        },
       });
 
       await PendingUser.deleteOne({ _id: pendingUser._id });

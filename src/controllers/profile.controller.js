@@ -6,7 +6,7 @@ import { uploadToCloudinary } from '../middleware/upload.middleware.js';
 // Get user profile
 export const getProfile = async (req, res) => {
   try {
-    const user = await User.findById(req.user._id);
+    const user = await User.findById(req.user._id).select('-password -resetPasswordToken -resetPasswordExpires -emailVerifyToken -emailVerifyExpires');
     res.json({ success: true, data: user });
   } catch (err) {
     res.status(500).json({ success: false, message: 'Error fetching profile' });

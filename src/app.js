@@ -32,6 +32,7 @@ import projectRoutes from './routes/project.routes.js';
 import visitorRoutes from './routes/visitor.routes.js';
 import feedbackRoutes from './routes/feedback.routes.js';
 import projectBookingRoutes from './routes/projectBooking.routes.js';
+import privacyRoutes from './routes/privacy.routes.js';
 
 import developedProductRoutes from './routes/developedProduct.routes.js';
 import productDevContentRoutes from './routes/productDevContent.routes.js';
@@ -166,6 +167,7 @@ app.use("/api/product-dev-content", productDevContentRoutes);
 app.use("/api/visitors", visitorRoutes);
 app.use("/api/feedback", feedbackRoutes);
 app.use("/api/project-bookings", projectBookingRoutes);
+app.use("/api/privacy", privacyRoutes);
 
 
 app.use(errorHandler);

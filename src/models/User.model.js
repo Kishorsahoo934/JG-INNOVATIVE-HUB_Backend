@@ -53,9 +53,46 @@ const userSchema = new mongoose.Schema(
 				isDefault: { type: Boolean, default: false },
 			}
 		],
+		// DPDP Act, 2023 Compliance Fields
+		consent: {
+			accepted: { type: Boolean, default: true },
+			acceptedAt: { type: Date, default: Date.now },
+			policyVersion: { type: String, default: 'DPDP-2023-v1.0' },
+			marketingConsent: { type: Boolean, default: false },
+			withdrawnAt: { type: Date },
+		},
+		nominee: {
+			name: { type: String, trim: true, default: '' },
+			relationship: { type: String, trim: true, default: '' },
+			contact: { type: String, trim: true, default: '' },
+			email: { type: String, trim: true, lowercase: true, default: '' },
+		},
 	},
 	{ timestamps: true }
 );
+
+// Never expose password or internal tokens in JSON/Object conversions (DPDP Section 8(5) Security Safeguard)
+userSchema.set('toJSON', {
+	transform: function (doc, ret) {
+		delete ret.password;
+		delete ret.resetPasswordToken;
+		delete ret.resetPasswordExpires;
+		delete ret.emailVerifyToken;
+		delete ret.emailVerifyExpires;
+		return ret;
+	},
+});
+
+userSchema.set('toObject', {
+	transform: function (doc, ret) {
+		delete ret.password;
+		delete ret.resetPasswordToken;
+		delete ret.resetPasswordExpires;
+		delete ret.emailVerifyToken;
+		delete ret.emailVerifyExpires;
+		return ret;
+	},
+});
 
 // Hash password before save
 userSchema.pre('save', async function(next) {
