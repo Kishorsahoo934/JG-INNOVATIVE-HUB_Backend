@@ -381,7 +381,7 @@ router.patch('/internships/:id', adminAuth, async (req, res, next) => {
       const emailHtml = `
         <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; padding: 0; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
           <div style="background: linear-gradient(135deg, #1e293b 0%, #334155 100%); padding: 30px 24px; text-align: center;">
-            <h1 style="color: #ffffff; margin: 0; font-size: 22px; font-weight: 700;">JG Innovative Hub</h1>
+            <h1 style="color: #ffffff; margin: 0; font-size: 22px; font-weight: 700;">Innovative Hub</h1>
             <p style="color: #94a3b8; margin: 8px 0 0 0; font-size: 13px;">Internship Application Update</p>
           </div>
           <div style="padding: 32px 24px;">
@@ -395,7 +395,7 @@ router.patch('/internships/:id', adminAuth, async (req, res, next) => {
             <p style="font-size: 13px; color: #9ca3af; margin: 0;">If you have any questions, feel free to reach out to us at <a href="mailto:admin@inovative-hub.com" style="color: #3b82f6;">admin@inovative-hub.com</a></p>
           </div>
           <div style="background-color: #f8fafc; padding: 16px 24px; text-align: center; border-top: 1px solid #e5e7eb;">
-            <p style="font-size: 12px; color: #9ca3af; margin: 0;">© ${new Date().getFullYear()} JG Innovative Hub. All rights reserved.</p>
+            <p style="font-size: 12px; color: #9ca3af; margin: 0;">© ${new Date().getFullYear()} Innovative Hub. All rights reserved.</p>
           </div>
         </div>
       `;
@@ -452,7 +452,7 @@ router.patch('/project-bookings/:id/stage', adminAuth, async (req, res, next) =>
             ${processStage}
           </div>
           <p>Our team is actively working on your request. If you have any questions, feel free to reach out.</p>
-          <p>Best regards,<br>The JG Innovative Hub Team</p>
+          <p>Best regards,<br>The Innovative Hub Team</p>
         </div>
       `;
       try {

@@ -75,9 +75,9 @@ export const submitProjectBookingForm = async (req, res, next) => {
         <p>Hello <strong>${name}</strong>,</p>
         <p>Your custom project booking has been submitted successfully!</p>
         <p>Our engineering team will carefully review your requirements and get back to you shortly.</p>
-        <p>Thank you for choosing JG Innovative Hub!</p>
+        <p>Thank you for choosing Innovative Hub!</p>
         <br />
-        <p>Best regards,<br/>JG Innovative Hub Team</p>
+        <p>Best regards,<br/>Innovative Hub Team</p>
       </div>
     `;
     

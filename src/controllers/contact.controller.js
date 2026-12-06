@@ -192,11 +192,11 @@ Your product development idea has been submitted successfully!
 
 Our engineering team has received your consultation booking and will review your requirements. We will contact you shortly to schedule our Requirement Discussion.
 
-Thank you for choosing JG Innovative Hub!`;
+Thank you for choosing Innovative Hub!`;
     
     sendContactEmail({
       toEmail: email,
-      fromName: 'JG Innovative Hub',
+      fromName: 'Innovative Hub',
       fromEmail: 'admin@inovative-hub.com',
       subject: 'Idea Submission Successful - Product Development',
       message: userEmailBody
